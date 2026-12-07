@@ -1,10 +1,12 @@
+
 import React from "react";
 
 export default function Press() {
   const features = [
     {
       outlet: "Rochester City Lifestyle",
-      quote: "“The future isn’t something we wait for. It’s something we invest in.”",
+      quote:
+        "“The future isn’t something we wait for. It’s something we invest in.”",
       author: "Kyrstyn Dean CEO & Founder, Detroit Promotions",
     },
     {
@@ -32,24 +34,29 @@ export default function Press() {
       {/* HERO */}
       <section style={styles.hero}>
         <div style={styles.heroInner}>
-
           <h1 style={styles.title}>
-            Media features, recognition, and stories that spotlight Detroit Promotions.
+            Media features, recognition, and stories that spotlight Detroit
+            Promotions.
           </h1>
 
           <p style={styles.subtitle}>
-            A dedicated space for interviews, features, and press moments so the home
-            page stays clean while this side of the brand has room to grow.
+            A dedicated space for interviews, features, and press moments so
+            the home page stays clean while this side of the brand has room
+            to grow.
           </p>
         </div>
       </section>
 
-      {/* GRID */}
-      <section style={styles.section}>
+      {/* PRESS GRID */}
+      <section className="press-section" style={styles.section}>
         <div style={styles.sectionInner}>
           <div className="press-grid" style={styles.grid}>
             {features.map((item, index) => (
-              <div key={index} style={styles.card}>
+              <div
+                key={index}
+                className="press-card"
+                style={styles.card}
+              >
                 <p style={styles.outlet}>{item.outlet}</p>
                 <p style={styles.quote}>{item.quote}</p>
                 <p style={styles.author}>— {item.author}</p>
@@ -59,11 +66,54 @@ export default function Press() {
         </div>
       </section>
 
-      {/* MOBILE FIX */}
+      {/* RESPONSIVE CSS */}
       <style>{`
+        /* Desktop and laptop */
+        .press-section {
+          box-sizing: border-box;
+        }
+
+        /* Tablet and smaller laptop screens */
+        @media (max-width: 1200px) {
+          .press-section {
+            padding-left: 95px !important;
+            padding-right: 95px !important;
+          }
+        }
+
+        /* Tablet */
         @media (max-width: 900px) {
           .press-grid {
             grid-template-columns: 1fr !important;
+          }
+
+          .press-section {
+            padding-left: 90px !important;
+            padding-right: 90px !important;
+          }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+          .press-section {
+            padding-left: 85px !important;
+            padding-right: 20px !important;
+          }
+
+          .press-grid {
+            gap: 20px !important;
+          }
+
+          .press-card {
+            padding: 24px !important;
+            border-radius: 18px !important;
+          }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 400px) {
+          .press-card {
+            padding: 18px !important;
           }
         }
       `}</style>
@@ -88,19 +138,6 @@ const styles = {
     margin: "0 auto",
   },
 
-  label: {
-    display: "inline-block",
-    backgroundColor: "#111",
-    color: "#fff",
-    fontSize: "0.78rem",
-    fontWeight: "700",
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    padding: "8px 14px",
-    borderRadius: "999px",
-    marginBottom: "20px",
-  },
-
   title: {
     fontSize: "clamp(2.3rem, 5vw, 4.4rem)",
     lineHeight: "1.05",
@@ -119,11 +156,14 @@ const styles = {
   },
 
   section: {
-    padding: "30px 24px 90px",
+    padding: "30px 100px 90px",
+    width: "100%",
+    boxSizing: "border-box",
   },
 
   sectionInner: {
-    maxWidth: "1200px",
+    maxWidth: "1050px",
+    width: "100%",
     margin: "0 auto",
   },
 
@@ -131,6 +171,7 @@ const styles = {
     display: "grid",
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: "28px",
+    width: "100%",
   },
 
   card: {
@@ -140,6 +181,9 @@ const styles = {
     padding: "32px",
     boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
     transition: "transform 0.2s ease, box-shadow 0.2s ease",
+    boxSizing: "border-box",
+    minWidth: 0,
+    overflowWrap: "break-word",
   },
 
   outlet: {
